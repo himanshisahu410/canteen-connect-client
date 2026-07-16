@@ -1,17 +1,15 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://localhost:7263/api", // apna .NET port yahan daalo
+  baseURL: import.meta.env.VITE_API_URL || "https://localhost:7263/api",
 });
 
-// Har request mein JWT token automatically lagao
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
-// 401 aaye toh logout kar do
 api.interceptors.response.use(
   (res) => res,
   (err) => {

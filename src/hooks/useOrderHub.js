@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as signalR from "@microsoft/signalr";
 
-const HUB_URL = "https://localhost:7263/hubs/orders";
-
+const HUB_URL = import.meta.env.VITE_HUB_URL || "https://localhost:7263/hubs/orders";
 export function useOrderHub({ onOrderStatusUpdated, onNewOrder, onOrderUpdated } = {}) {
   const connectionRef = useRef(null);
   const [connected, setConnected]   = useState(false);
