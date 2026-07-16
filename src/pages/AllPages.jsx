@@ -113,8 +113,10 @@ function RatingModal({ order, onClose, onSubmit }) {
   );
 }
 
+// AllPages.jsx mein sirf CartPage replace karo — baaki sab same rahega
+
 // ═══════════════════════════════════════════════════════════════
-// CART PAGE — with Special Instructions
+// CART PAGE — Mobile Responsive Fix
 // ═══════════════════════════════════════════════════════════════
 export function CartPage() {
   const T = useT();
@@ -151,72 +153,224 @@ export function CartPage() {
   };
 
   if (items.length === 0) return (
-    <div style={{ background: T.bg, minHeight: "100vh", fontFamily: FONT }}>
+    <div style={{ background: T.bg, minHeight: "100vh", fontFamily: FONT, paddingBottom: 80 }}>
       <AppHeader />
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "80px 16px", textAlign: "center" }}>
-        <div style={{ fontSize: 64, marginBottom: 16 }}>🛒</div>
-        <h2 style={{ color: T.text, fontSize: 22, fontWeight: 700, margin: 0 }}>Cart is empty</h2>
-        <p style={{ color: T.sub, marginTop: 8 }}>Add some delicious items from the menu!</p>
-        <OrangeBtn onClick={() => nav("/")} style={{ marginTop: 24 }}>Browse Menu</OrangeBtn>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "60px 16px", textAlign: "center" }}>
+        <div style={{ fontSize: 56, marginBottom: 12 }}>🛒</div>
+        <h2 style={{ color: T.text, fontSize: 20, fontWeight: 700, margin: 0 }}>Cart is empty</h2>
+        <p style={{ color: T.sub, marginTop: 8, fontSize: 14 }}>Add some delicious items from the menu!</p>
+        <OrangeBtn onClick={() => nav("/")} style={{ marginTop: 20 }}>Browse Menu</OrangeBtn>
       </div>
     </div>
   );
 
   return (
-    <div style={{ background: T.bg, minHeight: "100vh", fontFamily: FONT, paddingBottom: 120 }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap');`}</style>
+    <div style={{ background: T.bg, minHeight: "100vh", fontFamily: FONT, paddingBottom: 100 }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap');
+
+        .cart-item {
+          background: ${T.card};
+          border: 1px solid ${T.cardBor};
+          border-radius: 16px;
+          padding: 12px;
+          margin-bottom: 10px;
+        }
+
+        .cart-item-row {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          flex-wrap: nowrap;
+        }
+
+        .cart-item-img {
+          width: 44px;
+          height: 44px;
+          border-radius: 10px;
+          overflow: hidden;
+          flex-shrink: 0;
+        }
+
+        .cart-item-info {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .cart-item-name {
+          color: ${T.text};
+          font-weight: 700;
+          font-size: 13px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .cart-item-price {
+          color: #ff6b35;
+          font-weight: 700;
+          font-size: 14px;
+          margin-top: 2px;
+        }
+
+        .qty-controls {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          flex-shrink: 0;
+        }
+
+        .qty-btn {
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          border: none;
+          font-size: 16px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+
+        .qty-num {
+          font-weight: 700;
+          min-width: 18px;
+          text-align: center;
+          font-size: 14px;
+          color: ${T.text};
+        }
+
+        .remove-btn {
+          background: none;
+          border: none;
+          color: #f87171;
+          font-size: 18px;
+          cursor: pointer;
+          padding: 2px;
+          flex-shrink: 0;
+          line-height: 1;
+        }
+
+        .special-input {
+          width: 100%;
+          background: ${T.input};
+          border: 1px solid ${T.inputBor};
+          border-radius: 8px;
+          padding: 7px 10px;
+          color: ${T.text};
+          font-family: 'Sora', sans-serif;
+          font-size: 12px;
+          outline: none;
+          margin-top: 8px;
+          box-sizing: border-box;
+        }
+
+        .slot-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+        }
+
+        @media (max-width: 400px) {
+          .slot-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .slot-btn {
+          padding: 8px 4px;
+          border-radius: 10px;
+          cursor: pointer;
+          font-size: 12px;
+          font-weight: 600;
+          font-family: 'Sora', sans-serif;
+          text-align: center;
+          transition: all 0.2s;
+        }
+
+        .section-card {
+          background: ${T.card};
+          border: 1px solid ${T.cardBor};
+          border-radius: 16px;
+          padding: 14px;
+          margin-bottom: 12px;
+        }
+
+        .section-title {
+          color: ${T.text};
+          font-weight: 700;
+          font-size: 14px;
+          margin-bottom: 10px;
+        }
+      `}</style>
+
       <AppHeader />
-      <div style={{ maxWidth: 680, margin: "0 auto", padding: "24px 16px" }}>
-        <h2 style={{ color: T.text, fontSize: 24, fontWeight: 800, marginBottom: 20 }}>Your Cart 🛒</h2>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 20 }}>
-          {items.map((item) => (
-            <div key={item.id} style={{ background: T.card, border: `1px solid ${T.cardBor}`, borderRadius: 16, padding: 16 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10 }}>
-                <div style={{ width: 48, height: 48, borderRadius: 12, overflow: "hidden", flexShrink: 0 }}>
-                  {item.imageUrl
-                    ? <img src={item.imageUrl} alt={item.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                    : <div style={{ width: "100%", height: "100%", background: "rgba(255,107,53,0.1)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22 }}>🍽️</div>
-                  }
-                </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ color: T.text, fontWeight: 700, fontSize: 14 }}>{item.name}</div>
-                  <div style={{ color: ORANGE, fontWeight: 700, fontSize: 15, marginTop: 2 }}>₹{item.price * item.qty}</div>
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <button onClick={() => updateQty(item.id, item.qty-1)} style={{ width: 30, height: 30, borderRadius: "50%", background: T.pill, border: `1px solid ${T.pillBor}`, color: T.text, fontSize: 18, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>−</button>
-                  <span style={{ color: T.text, fontWeight: 700, minWidth: 16, textAlign: "center" }}>{item.qty}</span>
-                  <button onClick={() => updateQty(item.id, item.qty+1)} style={{ width: 30, height: 30, borderRadius: "50%", background: "rgba(255,107,53,0.15)", border: "1px solid rgba(255,107,53,0.3)", color: ORANGE, fontSize: 18, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>+</button>
-                </div>
-                <button onClick={() => remove(item.id)} style={{ background: "none", border: "none", color: "#f87171", fontSize: 20, cursor: "pointer", padding: 4 }}>×</button>
+      <div style={{ maxWidth: 600, margin: "0 auto", padding: "16px 12px" }}>
+        <h2 style={{ color: T.text, fontSize: 22, fontWeight: 800, marginBottom: 14 }}>Your Cart 🛒</h2>
+
+        {/* Items */}
+        {items.map((item) => (
+          <div key={item.id} className="cart-item">
+            <div className="cart-item-row">
+              <div className="cart-item-img">
+                {item.imageUrl
+                  ? <img src={item.imageUrl} alt={item.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  : <div style={{ width: "100%", height: "100%", background: "rgba(255,107,53,0.1)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>🍽️</div>
+                }
               </div>
-              {/* Special Instructions */}
-              <input type="text" placeholder="Special instructions (e.g. less spicy, no onion)…"
-                value={instructions[item.id] || ""}
-                onChange={(e) => setInstructions(prev => ({ ...prev, [item.id]: e.target.value }))}
-                style={{ width: "100%", background: T.input, border: `1px solid ${T.inputBor}`, borderRadius: 10, padding: "8px 12px", color: T.text, fontFamily: FONT, fontSize: 12, outline: "none", boxSizing: "border-box" }} />
+              <div className="cart-item-info">
+                <div className="cart-item-name">{item.name}</div>
+                <div className="cart-item-price">₹{item.price * item.qty}</div>
+              </div>
+              <div className="qty-controls">
+                <button className="qty-btn" onClick={() => updateQty(item.id, item.qty-1)}
+                  style={{ background: T.pill, border: `1px solid ${T.pillBor}`, color: T.text }}>−</button>
+                <span className="qty-num">{item.qty}</span>
+                <button className="qty-btn" onClick={() => updateQty(item.id, item.qty+1)}
+                  style={{ background: "rgba(255,107,53,0.15)", border: "1px solid rgba(255,107,53,0.3)", color: "#ff6b35" }}>+</button>
+              </div>
+              <button className="remove-btn" onClick={() => remove(item.id)}>×</button>
             </div>
-          ))}
-        </div>
-
-        <div style={{ background: T.card, border: `1px solid ${T.cardBor}`, borderRadius: 16, padding: 16, marginBottom: 16 }}>
-          <div style={{ color: T.text, fontWeight: 700, marginBottom: 12 }}>Pick Pickup Slot ⏰</div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8 }}>
-            {slots.slice(0,9).map((s) => (
-              <button key={s.id} onClick={() => setSlotId(s.id)}
-                style={{ padding: "10px 8px", borderRadius: 12, cursor: "pointer", fontSize: 12, fontWeight: 600, fontFamily: FONT, border: slotId===s.id ? "1.5px solid #ff6b35" : `1.5px solid ${T.pillBor}`, background: slotId===s.id ? "rgba(255,107,53,0.1)" : T.pill, color: slotId===s.id ? ORANGE : T.sub }}>
-                {s.slotTime?.substring(0,5)}<br />
-                <span style={{ fontSize: 10, opacity: 0.6 }}>{s.availableCount} left</span>
-              </button>
-            ))}
+            <input
+              className="special-input"
+              type="text"
+              placeholder="Special instructions (e.g. less spicy)…"
+              value={instructions[item.id] || ""}
+              onChange={(e) => setInstructions(prev => ({ ...prev, [item.id]: e.target.value }))}
+            />
           </div>
+        ))}
+
+        {/* Slot picker */}
+        <div className="section-card">
+          <div className="section-title">Pick Pickup Slot ⏰</div>
+          {slots.length === 0 ? (
+            <p style={{ color: T.sub, fontSize: 13, textAlign: "center", padding: "10px 0" }}>
+              No slots available. Please try again later.
+            </p>
+          ) : (
+            <div className="slot-grid">
+              {slots.slice(0, 12).map((s) => (
+                <button key={s.id} onClick={() => setSlotId(s.id)} className="slot-btn"
+                  style={{
+                    border: slotId===s.id ? "1.5px solid #ff6b35" : `1.5px solid ${T.pillBor}`,
+                    background: slotId===s.id ? "rgba(255,107,53,0.1)" : T.pill,
+                    color: slotId===s.id ? "#ff6b35" : T.sub,
+                  }}>
+                  {s.slotTime?.substring(0,5)}<br />
+                  <span style={{ fontSize: 10, opacity: 0.6 }}>{s.availableCount} left</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        <div style={{ background: T.card, border: `1px solid ${T.cardBor}`, borderRadius: 16, padding: 16, marginBottom: 16 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", color: T.sub, fontSize: 14, marginBottom: 8 }}>
+        {/* Summary */}
+        <div className="section-card">
+          <div style={{ display: "flex", justifyContent: "space-between", color: T.sub, fontSize: 13, marginBottom: 8 }}>
             <span>Subtotal</span><span>₹{total()}</span>
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", color: T.text, fontWeight: 800, fontSize: 18, borderTop: `1px solid ${T.cardBor}`, paddingTop: 10 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", color: T.text, fontWeight: 800, fontSize: 17, borderTop: `1px solid ${T.cardBor}`, paddingTop: 10 }}>
             <span>Total</span><span>₹{total()}</span>
           </div>
           {wallet && (
@@ -226,14 +380,16 @@ export function CartPage() {
           )}
         </div>
 
-        <OrangeBtn onClick={placeOrder} disabled={!slotId || busy || (wallet && wallet.balance < total())} style={{ width: "100%", fontSize: 16, padding: "15px" }}>
+        <OrangeBtn
+          onClick={placeOrder}
+          disabled={!slotId || busy || (wallet && wallet.balance < total())}
+          style={{ width: "100%", fontSize: 15, padding: "14px" }}>
           {busy ? "Placing…" : "Place Order 🚀"}
         </OrangeBtn>
       </div>
     </div>
   );
 }
-
 // ═══════════════════════════════════════════════════════════════
 // ORDERS PAGE — QR + Ratings + SignalR
 // ═══════════════════════════════════════════════════════════════
